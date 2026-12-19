@@ -2,19 +2,19 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MoniGrey</title>
-<meta name="description" content="Try the MoniGrey demo: swap pounds, dollars and naira person to person. Sample money only.">
+<meta name="description" content="MoniGrey is coming soon: fairer rates for swapping pounds, dollars and naira, person to person.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://monigrey.com/">
-<meta property="og:title" content="MoniGrey demo">
-<meta property="og:description" content="Swap pounds, dollars and naira with people at a fairer rate. Try the demo with sample money.">
+<meta property="og:title" content="MoniGrey, coming soon">
+<meta property="og:description" content="Fairer rates for swapping pounds, dollars and naira, person to person. Coming soon.">
 <meta property="og:image" content="https://raw.githubusercontent.com/Kaenocator/monigrey-site/main/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/Kaenocator/monigrey-site/main/icon.png">
 <meta name="theme-color" content="#0b4a33">
-<meta name="claude:search" content="MoniGrey is a tappable mobile app demo for person-to-person currency exchange between pounds, dollars and naira. People swap money and land it in their own bank in one step, split big amounts across several sellers, set a rate and wait, track payments, save school fees and rent, and trade with money held in escrow. White and calm green phone interface with sample money. Also: fintech prototype, P2P exchange, remittance app.">
+<meta name="claude:search" content="On monigrey.com a coming soon page shows unless the visitor has an invite link. MoniGrey is a tappable mobile app demo for person-to-person currency exchange between pounds, dollars and naira. People swap money and land it in their own bank in one step, split big amounts across several sellers, set a rate and wait, track payments, save school fees and rent, and trade with money held in escrow. White and calm green phone interface with sample money. Also: fintech prototype, P2P exchange, remittance app.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect width='34' height='34' rx='10' fill='%230b4a33'/%3E%3Cpath d='M6 10l8 7-8 7' fill='none' stroke='%23fff' stroke-width='3.6'/%3E%3Cpath d='M28 10l-8 7 8 7' fill='none' stroke='%23efc862' stroke-width='3.6'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
@@ -69,7 +69,14 @@ input[type=range]{width:100%;accent-color:var(--grn);height:44px}.box .dot.go{ba
 .pin{display:flex;justify-content:center;gap:16px;margin:20px 0 8px}.pin i{width:17px;height:17px;border-radius:50%;border:2px solid var(--mut)}.pin i.f{background:var(--grn);border-color:var(--grn)}.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.keys button{min-height:56px;font-size:24px;font-weight:600;border-radius:16px;display:grid;place-items:center}.keys button:hover{background:var(--soft)}
 #toast{position:absolute;left:16px;right:16px;top:106px;z-index:9;background:#10281e;color:#fff;border-radius:16px;padding:13px 16px;font-weight:600;font-size:15px;transform:translateY(-340%);visibility:hidden;transition:transform .25s,visibility .25s;width:calc(100% - 32px)}#toast.on{transform:none;visibility:visible}
 a.btn{text-decoration:none}.ms.warn{background:var(--redbg);color:var(--red);justify-self:stretch;max-width:none;font-size:15px;border-radius:17px}.ms.warn button{font-weight:700;text-decoration:underline;min-height:44px}.prog{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0 8px}.prog i{display:block;height:100%;background:var(--grn);border-radius:6px}.big{font-size:32px;font-weight:750;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere}.rcpt{border:1.5px solid var(--line);border-radius:20px;padding:18px 16px;margin:4px 0 14px}.btn+a.btn,a.btn+.btn{margin-top:8px}.two a.btn{margin:0}.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:22px;letter-spacing:-.02em}.logo svg{width:34px;height:34px}.flow{min-height:100%;flex:1;display:flex;flex-direction:column}.flow .sp{flex:1}
-</style></head><body>
+#soon{display:none}html.soon #stage{display:none}html.soon #soon{display:flex}html.soon body{overflow:auto;background:var(--bg)}
+#soon{min-height:100%;flex-direction:column;justify-content:center;max-width:680px;margin:0 auto;padding:40px max(6vw,20px)}#soon h1{font-size:clamp(40px,8vw,64px);line-height:1.03;letter-spacing:-.03em;font-weight:800;margin:44px 0 16px}#soon p{font-size:18px;color:var(--mut);max-width:34em}#soon .gap{margin-top:40px}#soon footer{margin-top:56px;font-size:14px;color:var(--mut)}
+</style><script>/* monigrey.com shows "coming soon" unless this device has opened the invite link once. This hides the demo from casual visitors; it is not a lock. */
+(function(){if(!/(^|\.)monigrey\.com$/.test(location.hostname))return;var H=1118959357,hs=function(x){var n=5381;for(var i=0;i<x.length;i++)n=((n<<5)+n+x.charCodeAt(i))>>>0;return n},q=new URLSearchParams(location.search).get('invite'),ok=!!q&&hs(q)===H;
+try{if(ok){localStorage.setItem('mg-invite','1');history.replaceState(null,'',location.pathname+location.hash)}ok=localStorage.getItem('mg-invite')==='1'}catch(e){}
+if(/^#t-/.test(location.hash))ok=true;if(!ok)document.documentElement.classList.add('soon')})()</script>
+</head><body>
+<div id="soon"><div class="logo"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#0b4a33"/><path d="M6 10l8 7-8 7" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 10l-8 7 8 7" fill="none" stroke="#efc862" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>MoniGrey</div><h1>Coming soon</h1><p>Fairer rates for swapping pounds, dollars and naira, person to person. No middlemen taking a big cut in between.</p><div class="gap"><div class="tr"><span class="mk" style="left:50%"><b>Meet in the middle</b></span></div><div class="en"><span>Pounds<b>£</b></span><span>Naira<b>₦</b></span></div></div><footer>© 2026 MoniGrey</footer></div>
 <div id="stage">
 <aside id="side"></aside>
 <main id="phone" aria-label="MoniGrey app"><div id="demo">Demo only. No real money or accounts.</div><div id="scr"></div><nav id="nav" aria-label="App"></nav><div id="sheet" hidden></div><button id="toast" aria-live="polite"></button></main>
@@ -448,7 +455,7 @@ document.addEventListener('pointermove',scrub);document.addEventListener('pointe
 document.addEventListener('keydown',e=>{if(!sheet)return;if(e.key==='Escape'){sheet=null;draw()}else if(sheet.k==='pin'&&/^\d$/.test(e.key)){A.key(e.key);draw()}else if(sheet.k==='pin'&&e.key==='Backspace'){A.del();draw()}});
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);
 const hashGo=()=>{const m=location.hash.match(/^#t-([0-9a-f]{20,600})$/);if(m)stack=[{n:'pub',p:[m[1]]}];return m};if(!S.me)stack=[{n:'welcome',p:[]}];if(location.hash==='#dont-count-me'){try{localStorage.setItem('mg-skip','1')}catch{}setTimeout(()=>toast('Done. Visits from this device are not counted.'),400)}
-count(hashGo()?'/tracking-link':'/',1);addEventListener('hashchange',()=>{if(hashGo()){sheet=null;entered=true;draw()}});
+count(document.documentElement.classList.contains('soon')?'/coming-soon':hashGo()?'/tracking-link':'/',1);addEventListener('hashchange',()=>{if(hashGo()){sheet=null;entered=true;draw()}});
 draw();setInterval(()=>{if(!down)tick()},1000);
 }
 </script></body></html>
